@@ -1,206 +1,592 @@
-
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Black Dark Accounting</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
-body{background:#0a0a0a;color:#fff;padding:15px}
-header{text-align:center;padding:25px 10px}
-header h1{font-size:32px} header h1 span{color:#00ff88}
-.typewriter{font-size:20px;color:#00ff88;height:30px;margin-top:10px;font-weight:bold}
-.typewriter::after{content:'|';animation:blink .7s infinite}
-@keyframes blink{50%{opacity:0}}
-.sub{color:#aaa;margin-top:8px}
-details{background:#1a1a1a;border:1px solid #333;border-radius:15px;margin:12px 0;overflow:hidden}
-summary{padding:18px;cursor:pointer;font-size:19px;font-weight:bold;list-style:none;display:flex;justify-content:space-between}
-summary span{color:#00ff88;font-size:14px}
-.sheets{padding:0 15px 15px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.sheet{background:#222;border:1px solid #333;border-radius:12px;padding:15px;text-align:center}
-.sheet b{display:block;margin-bottom:5px}
-.quote{color:#ffcc00;font-size:13px;font-style:italic;margin:8px 0;min-height:35px}
-.sheet a{display:block;background:#00ff88;color:#000;padding:10px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:8px}
-.contact{margin-top:30px;background:#111;border-radius:15px;padding:20px;text-align:center}
-.contact a{display:inline-block;margin:5px;padding:10px 18px;border-radius:20px;text-decoration:none;color:#fff;font-weight:bold}
-.yt{background:#ff0000}.tg{background:#0088cc}.wa{background:#25D366}.fb{background:#1877F2}
-footer{text-align:center;color:#777;margin-top:25px;font-size:13px}
+  :root[data-theme="dark"] {
+    --bg: #0a0a0a;
+    --card-bg: #161616;
+    --sub-card: #202020;
+    --text: #ffffff;
+    --text-muted: #aaaaaa;
+    --border: #333333;
+    --accent: #00ff88;
+    --quote: #ffcc00;
+  }
+  :root[data-theme="midnight"] {
+    --bg: #0f172a;
+    --card-bg: #1e293b;
+    --sub-card: #283548;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --accent: #38bdf8;
+    --quote: #fde047;
+  }
+  :root[data-theme="light"] {
+    --bg: #f4f6f8;
+    --card-bg: #ffffff;
+    --sub-card: #f8fafc;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #059669;
+    --quote: #d97706;
+  }
+  :root[data-theme="sepia"] {
+    --bg: #f4ecd8;
+    --card-bg: #fbf5e6;
+    --sub-card: #efe5ce;
+    --text: #433422;
+    --text-muted: #7a6855;
+    --border: #dcd0b8;
+    --accent: #b45309;
+    --quote: #9a3412;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+  body { background: var(--bg); color: var(--text); padding: 15px; max-width: 1200px; margin: auto; }
+
+  .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--card-bg); padding: 12px 15px; border-radius: 15px; border: 1px solid var(--border); margin-bottom: 12px; }
+  .theme-switch { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); }
+  .theme-btn { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; transition: transform 0.2s; }
+  .theme-btn:hover { transform: scale(1.15); }
+  .fav-filter-btn { background: var(--sub-card); color: var(--text); border: 1px solid var(--border); padding: 7px 14px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+  .fav-filter-btn.active { background: #ff4757; color: #fff; border-color: #ff4757; }
+
+  .search-box { margin-bottom: 15px; }
+  .search-input {
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .search-input::placeholder { color: var(--text-muted); }
+
+  header { text-align: center; padding: 20px 10px; }
+  header h1 { font-size: 32px; }
+  header h1 span { color: var(--accent); }
+
+  @keyframes rainbowFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .rainbow-text {
+    font-size: 24px;
+    height: 36px;
+    margin-top: 10px;
+    font-weight: 900;
+    background: linear-gradient(270deg, #ff0055, #ff7700, #ffdd00, #00ff88, #00ccff, #aa00ff, #ff0055);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rainbowFlow 5s ease infinite;
+    display: inline-block;
+  }
+  .typewriter-cursor { color: var(--accent); font-weight: bold; font-size: 24px; animation: blink .7s infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .sub { color: var(--text-muted); margin-top: 8px; font-size: 15px; }
+
+  .stats-box {
+    text-align: center;
+    background: var(--card-bg);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0 18px;
+    font-size: 15px;
+  }
+  .stats-box b:first-of-type { color: var(--accent); }
+  .stats-box b:last-of-type { color: var(--quote); }
+
+  details { background: var(--card-bg); border: 1px solid var(--border); border-radius: 15px; margin: 14px 0; overflow: hidden; }
+  summary { padding: 18px 20px; cursor: pointer; font-size: 19px; font-weight: bold; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { color: var(--accent); font-size: 14px; background: var(--sub-card); padding: 4px 10px; border-radius: 10px; border: 1px solid var(--border); }
+
+  .sheets { padding: 5px 15px 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 14px; }
+  .sheet { background: var(--sub-card); border: 1px solid var(--border); border-radius: 14px; padding: 15px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; }
+  .sheet:hover { border-color: var(--accent); transform: translateY(-2px); transition: 0.2s; }
+
+  .top-badges { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; min-height: 24px; }
+  .fav-btn { background: none; border: none; font-size: 19px; cursor: pointer; filter: grayscale(100%); opacity: 0.5; transition: 0.2s; }
+  .fav-btn.active { filter: grayscale(0%); opacity: 1; transform: scale(1.15); }
+  .new-badge { background: #00ff88; color: #000; font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 999px; }
+
+  .sheet b { display: block; margin-bottom: 6px; font-size: 16px; }
+  .quote { color: var(--quote); font-size: 13px; font-style: italic; margin: 8px 0; min-height: 36px; display: flex; align-items: center; justify-content: center; }
+
+  .stars { display: flex; justify-content: center; gap: 4px; margin: 6px 0 10px; direction: ltr; }
+  .star { font-size: 18px; color: #555; cursor: pointer; transition: color 0.2s, transform 0.1s; }
+  .star:hover { transform: scale(1.2); }
+  .star.filled { color: #ffb400; }
+
+  .actions { display: flex; gap: 8px; margin-top: 6px; }
+  .preview-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px 8px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+  }
+  .preview-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .download-btn {
+    flex: 1.4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: linear-gradient(270deg, #00ff88, #00ccff, #aa00ff, #ff0055, #ffaa00, #00ff88);
+    background-size: 400% 400%;
+    animation: rainbowFlow 6s ease infinite;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+    padding: 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+  }
+  .download-btn:hover { opacity: 0.92; transform: scale(1.02); }
+  .download-btn svg { width: 17px; height: 17px; fill: currentColor; }
+
+  .unavailable-btn {
+    width: 100%;
+    display: block;
+    background: #333;
+    color: #aaa;
+    padding: 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+    margin-top: 6px;
+    cursor: not-allowed;
+    opacity: 0.8;
+  }
+
+  .empty-msg { text-align: center; color: var(--text-muted); padding: 30px 15px; background: var(--card-bg); border-radius: 15px; border: 1px solid var(--border); }
+
+  .contact { margin-top: 30px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 15px; padding: 20px; text-align: center; }
+  .contact h2 { margin-bottom: 14px; font-size: 20px; }
+  .social-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+  .social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 22px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    font-size: 14px;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .social-btn:hover { transform: translateY(-2px); opacity: 0.92; }
+  .social-btn svg { width: 18px; height: 18px; fill: currentColor; }
+  .yt { background: #ff0000; }
+  .tg { background: #0088cc; }
+  .wa { background: #25D366; }
+  .fb { background: #1877F2; }
+
+  footer { text-align: center; color: var(--text-muted); margin-top: 25px; font-size: 13px; padding-bottom: 15px; }
 </style>
 </head>
 <body>
 
+<div class="top-bar">
+  <div class="theme-switch">
+    <span>لون الصفحة:</span>
+    <button class="theme-btn" style="background:#0a0a0a" onclick="setTheme('dark')" title="أسود داكن"></button>
+    <button class="theme-btn" style="background:#0f172a" onclick="setTheme('midnight')" title="أزرق ليلي مريح"></button>
+    <button class="theme-btn" style="background:#f4f6f8" onclick="setTheme('light')" title="نهاري فاتح"></button>
+    <button class="theme-btn" style="background:#f4ecd8" onclick="setTheme('sepia')" title="وضع القراءة الدافئ"></button>
+  </div>
+  <button class="fav-filter-btn" id="favFilterBtn" onclick="toggleFavFilter()">
+    <span>❤️ المفضلة (<span id="favCount">0</span>)</span>
+  </button>
+</div>
+
+<div class="search-box">
+  <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن مادة، شيت، أو اقتباس..." oninput="renderSubjects()">
+</div>
+
 <header>
-<h1>Black Dark <span>Accounting</span></h1>
-<div class="typewriter" id="type"></div>
-<p class="sub">كل شيتات المحاسبة في مكان واحد - تحميل بنقرة واحدة</p>
-<p class="sub">بتواضــــــع للدفعة 17 وخـــاصة محاسبة</p>
-
+  <h1>Black Dark <span>Accounting</span></h1>
+  <div>
+    <span class="rainbow-text" id="type"></span><span class="typewriter-cursor">|</span>
+  </div>
+  <p class="sub">كل شيتات المحاسبة في مكان واحد - تحميل بنقرة واحدة</p>
+  <p class="sub">بتواضــــــع للدفعة 17 وخـــاصة محاسبة</p>
 </header>
-  <div style="text-align:center;background:#111;border:1px solid #00ff88;border-radius:12px;padding:12px;margin:10px 0">
-  👁️ زار الموقع: <b id="visits" style="color:#00ff88">...</b> زول
+
+<div class="stats-box">
+  👁️ زار الموقع: <b id="visits">...</b> زول
   &nbsp; | &nbsp;
-  📥 اتحملت الشيتات: <b id="downloads" style="color:#ffcc00">...</b> مرة
+  📥 اتحملت الشيتات: <b id="downloads">...</b> مرة
 </div>
 
-<!-- نقود و مصارف -->
-<details open>
-<summary>نقود و مصارف <span>12 شيت ▼</span></summary>
-<div class="sheets">
-  <div class="sheet"><b>شيت 1</b><div class="quote">"غير معتمد"</div><a href="arabic12.pdf" download>غير متوفر</a></div>
- <div class="sheet"><b>شيت 2</b><div class="quote">"غير معتمد"</div><a href="arabic12.pdf" download>غير متوفر</a></div>
-  <div class="sheet"><b>شيت 3</b><div class="quote">"غير معتمد"</div><a href="arabic3.pdf" download>غير متوفر</a></div>
-  <div class="sheet"><b>شيت 4</b><div class="quote">غير معتمد</div><a href="arabic4.pdf" download>غير متوفر</a></div>
-  <div class="sheet"><b>شيت 5</b><div class="quote">"غير معتمد"</div><a href="arabic5.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 6</b><div class="quote">"هذا الشيت غير متوفر"</div><a href="arabic6.pdf" download>غير متوفر</a></div>
-  <div class="sheet"><b>شيت 7</b><div class="quote">"هذا الشيت غير متوفر"</div><a href="arabic7.pdf" download>غير متوفر</a></div>
-  <div class="sheet"><b>شيت 8</b><div class="quote">"هذا الشيت غير متوفر"</div><a href="arabic8.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 9</b><div class="quote">"هذا الشيت غير متوفر"</div><a href="arabic9.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 10</b><div class="quote">"هذا الشيت غير متوفر"</div><a href="arabic10.pdf" download>غير متوفر</a></div>
-  <div class="sheet"><b>شيت 11</b><div class="quote">"هذا الشيت غير متوفر"</div><a href="arabic11.pdf" download>غير متوفر</a></div>
-  <div class="sheet"><b>شيت 12</b><div class="quote">"هذا الشيت غير متوفر"</div><a href="arabic12.pdf" download>غير متوفر</a></div>
-</div>
-</details>
-
-<!-- شيت المحاسبة -->
-<details>
-<summary>محاسبة التكاليف2 <span>12 شيت ▼</span></summary>
-<div class="sheets">
-  <div class="sheet"><b>شيت 1</b><div class="quote">"المحاسبة لغة الأعمال"</div><a href="accounting1.pdf" download>غير متوفر</a></div>
-  <div class="sheet"><b>شيت 2</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="accounting2.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 3</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="accounting3.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 4</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="accounting4.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 5</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="accounting5.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 6</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="accounting6.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 7</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="accounting7.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 8</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="accounting8.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 9</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="accounting9.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 10</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="accounting10.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 11</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="accounting11.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 12</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="accounting12.pdf" download>غيرمتوفر</a></div>
-</div>
-</details>
-
-<!-- شيت الإنجليزي -->
-<details>
-<summary>مصطلحات محاسبية <span>12 شيت ▼</span></summary>
-<div class="sheets">
-  <div class="sheet"><b>شيت 1</b><div class="quote">"غير معتمد"</div><a href="مصطلحات محاسبية.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 2</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="english2.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 3</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="english3.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 4</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="english4.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 5</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="english5.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 6</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="english6.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 7</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="english7.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 8</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="english8.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 9</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="english9.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 10</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="english10.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 11</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="english11.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 12</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="english12.pdf" download>تحميل</a></div>
-</div>
-</details>
-
-<!-- شيت الاقتصاد -->
-<details>
-<summary>الإحصاء الإستدلالي<span>12 شيت ▼</span></summary>
-<div class="sheets">
-  <div class="sheet"><b>شيت 1</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="eco1.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 2</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="eco2.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 3</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="eco3.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 4</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="eco4.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 5</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="eco5.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 6</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="eco6.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 7</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="eco7.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 8</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="eco8.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 9</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="eco9.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 10</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="eco10.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 11</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="eco11.pdf" download>غيرمتوفر</a></div>
-  <div class="sheet"><b>شيت 12</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="eco12.pdf" download>غيرمتوفر</a></div>
-</div>
-</details>
-
-<!-- شيت الرياضيات -->
-<details>
-<summary>تطبيقات الحاسب الألي <span>12 شيت ▼</span></summary>
-<div class="sheets">
-  <div class="sheet"><b>شيت 1</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="math1.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 2</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="math2.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 3</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="math3.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 4</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="math4.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 5</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="math5.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 6</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="math6.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 7</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="math7.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 8</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="math8.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 9</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="math9.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 10</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="math10.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 11</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="math11.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 12</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="math12.pdf" download>تحميل</a></div>
-</div>
-</details>
-
-<!-- شيت القانون -->
-<details>
-<summary>دراسات سودانية <span>1 شيت ▼</span></summary>
-<div class="sheets">
-  <div class="sheet"><b>المحاضرة الأولى 1</b><div class="quote">"شيت معدل بالذكاء الاصطناعي ا"</div><a href="مقرر_الدراسات_السودانية_منقح_وكامل.pdf" download> معتمد- تحميل</a></div>
-  
-</div>
-</details>
-
-<!-- شيت المحاسبةالمتوسطة-->
-<details>
-<summary>المحاسبة المتوسطة 2<span>12 شيت ▼</span></summary>
-<div class="sheets">
-  <div class="sheet"><b>المحاضرة 1متوسطة2</b><div class="quote">ikh</div><a href="stat1.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>المحاضرة2متوسطة2</b><div class="quote">"كلنامن أجلك"</div><a href="stat2.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 3</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="stat3.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 4</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="stat4.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 5</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="stat5.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 6</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="stat6.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 7</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="stat7.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 8</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="stat8.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 9</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="stat9.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 10</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="stat10.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 11</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="stat11.pdf" download>تحميل</a></div>
-  <div class="sheet"><b>شيت 12</b><div class="quote">"اكتب اقتباسك هنا"</div><a href="stat12.pdf" download>تحميل</a></div>
-</div>
-</details>
+<main id="subjects-container"></main>
 
 <div class="contact">
-<h2>تواصل معنا</h2>
-<a class="yt" href="https://youtube.com/channel/UCedkn82n54WqbWzDaQjr2QQ?si=AZpVbH8deOjjpKn3" target="_blank">يوتيوب</a> 
-<a class="tg" href="https://t.me/muhasabasd" target="_blank">تلجرام</a> 
-<a class="wa" href="https://whatsapp.com/channel/0029Vb77gRO1XquYMywo4y3b" target="_blank">قناة ود الأنصاري - واتساب</a> 
-<a class="fb" href="https://www.facebook.com/alhady.hamd.717277" target="_blank">فيسبوك</a> 
+  <h2>تواصل معنا</h2>
+  <div class="social-links">
+    <a class="social-btn yt" href="https://youtube.com/channel/UCedkn82n54WqbWzDaQjr2QQ?si=AZpVbH8deOjjpKn3" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+      <span>يوتيوب</span>
+    </a>
+
+    <a class="social-btn tg" href="https://t.me/muhasabasd" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M9.9 15.8l-.4 5.5c.6 0 .8-.2 1.1-.5l2.6-2.5 5.4 4c1 .5 1.7.2 2-.9l3.6-16.8c.3-1.4-.5-2-1.4-1.7L1.5 11.2c-1.4.5-1.4 1.3-.2 1.7l5.4 1.7L19.2 6.8c.6-.4 1.1-.2.7.2L9.9 15.8z"/></svg>
+      <span>تلجرام</span>
+    </a>
+
+    <a class="social-btn wa" href="https://whatsapp.com/channel/0029Vb77gRO1XquYMywo4y3b" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.3-.4a9.8 9.8 0 0 1-1.5-5.2C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm5.4-7.3c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-2.3-1.4 8.7 8.7 0 0 1-1.6-2c-.2-.3 0-.4.1-.6l.5-.5.2-.4c.1-.1 0-.3 0-.4s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1 2.1 3.2 5.1 4.5c.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4s.2-1.3.2-1.4-.2-.2-.5-.3z"/></svg>
+      <span>قناة ود الأنصاري - واتساب</span>
+    </a>
+
+    <a class="social-btn fb" href="https://www.facebook.com/alhady.hamd.717277" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M22.7 0H1.3A1.3 1.3 0 0 0 0 1.3v21.4A1.3 1.3 0 0 0 1.3 24H12v-9.3H9v-3.6h3V8.4c0-3 1.8-4.6 4.5-4.6 1.3 0 2.4.1 2.7.1v3.1h-1.8c-1.5 0-1.8.7-1.8 1.7v2.3h3.5l-.5 3.6h-3V24h5.9a1.3 1.3 0 0 0 1.3-1.3V1.3A1.3 1.3 0 0 0 22.7 0z"/></svg>
+      <span>فيسبوك</span>
+    </a>
+  </div>
 </div>
 
 <footer>Black Dark Accounting - صُنع لخدمة الدفعة</footer>
 
 <script>
-const text="ودالأنصاري"; const el=document.getElementById("type");
-let i=0, deleting=false;
-function loop(){ if(!deleting){ i++; el.textContent=text.slice(0,i); if(i===text.length){deleting=true; setTimeout(loop,1200); return;} setTimeout(loop,150);} else { i--; el.textContent=text.slice(0,i); if(i===0){deleting=false; setTimeout(loop,400); return;} setTimeout(loop,70);} }
-loop();
-</script>
-  <script>
+// =========================================================
+// كل مادة لوحدها:
+// غيّر "شيت 1.pdf" إلى اسم الشيت وغيّر "اقتباس" إلى الاقتباس
+// available: true يعني الشيت متاح للتحميل | available: false يعني غير متوفر
+// =========================================================
+
+const moneyBanksSubject = {
+  title: "نقود و مصارف",
+  open: false,
+  sheets: [
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "غير متوفر" }
+  ]
+};
+
+const costAccounting2Subject = {
+  title: "محاسبة التكاليف2",
+  open: true,
+  sheets: [
+    { file: "تكاليف 2.pdf", quote: "كل المقرر", available: true, label: "تحميل-رسمي " },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" }
+  ]
+};
+
+const accountingTermsSubject = {
+  title: "مصطلحات محاسبية",
+  open: false,
+  sheets: [
+    { file: "مصطلحات محاسبية.pdf", quote: "شيت رسمي", available: true, label: "تحميل", isNew: true },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" }
+  ]
+};
+
+const inferentialStatsSubject = {
+  title: "الإحصاء الإستدلالي",
+  open: false,
+  sheets: [
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: false, label: "غير متوفر" }
+  ]
+};
+
+const computerAppsSubject = {
+  title: "تطبيقات الحاسب الألي",
+  open: true,
+  sheets: [
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" }
+  ]
+};
+
+const sudaneseStudiesSubject = {
+  title: "دراسات سودانية",
+  open: false,
+  sheets: [
+    { file: "مقرر_الدراسات_السودانية_منقح_وكامل.pdf", quote: "اقتباس", available: true, label: "معتمد - تحميل", isNew: true }
+  ]
+};
+
+const intermediateAccounting2Subject = {
+  title: "المحاسبة المتوسطة 2",
+  open: false,
+  sheets: [
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" },
+    { file: "شيت 1.pdf", quote: "اقتباس", available: true, label: "تحميل" }
+  ]
+};
+
+const subjectsList = [
+  { id: "money_banks", data: moneyBanksSubject },
+  { id: "cost_2", data: costAccounting2Subject },
+  { id: "terms", data: accountingTermsSubject },
+  { id: "stats", data: inferentialStatsSubject },
+  { id: "computer", data: computerAppsSubject },
+  { id: "sudanese", data: sudaneseStudiesSubject },
+  { id: "inter_2", data: intermediateAccounting2Subject }
+];
+
+// =========================================================
+// منطق الصفحة (المفضلة، التقييم، البحث، الثيمات)
+// =========================================================
+let favorites = JSON.parse(localStorage.getItem('bda_favs')) || [];
+let ratings = JSON.parse(localStorage.getItem('bda_ratings')) || {};
+let showOnlyFavs = false;
+
+const savedTheme = localStorage.getItem('bda_theme') || 'dark';
+document.documentElement.setAttribute('data-theme', savedTheme);
+
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('bda_theme', theme);
+}
+
+const downloadIcon = `<svg viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>`;
+
+function renderSubjects() {
+  const container = document.getElementById('subjects-container');
+  const query = document.getElementById('searchInput').value.trim().toLowerCase();
+  container.innerHTML = '';
+
+  let totalRenderedSections = 0;
+
+  subjectsList.forEach(item => {
+    const subjectId = item.id;
+    const subject = item.data;
+
+    const preparedSheets = subject.sheets.map((sheet, index) => ({
+      key: `${subjectId}_${index + 1}`,
+      file: sheet.file,
+      quote: sheet.quote,
+      available: sheet.available !== false,
+      label: sheet.label || (sheet.available === false ? "غير متوفر" : "تحميل"),
+      isNew: Boolean(sheet.isNew)
+    }));
+
+    const subjectMatchesQuery = query && subject.title.toLowerCase().includes(query);
+
+    const filteredSheets = preparedSheets.filter(sheet => {
+      const isFav = favorites.includes(sheet.key);
+      if (showOnlyFavs && !isFav) return false;
+
+      if (!query || subjectMatchesQuery) return true;
+      return (
+        sheet.file.toLowerCase().includes(query) ||
+        sheet.quote.toLowerCase().includes(query)
+      );
+    });
+
+    if (filteredSheets.length === 0) return;
+    totalRenderedSections++;
+
+    const sheetsHTML = filteredSheets.map(sheet => {
+      const isFav = favorites.includes(sheet.key);
+      const currentRating = ratings[sheet.key] || 0;
+
+      let starsHTML = '';
+      for (let s = 1; s <= 5; s++) {
+        starsHTML += `<span class="star ${s <= currentRating ? 'filled' : ''}" onclick="rateSheet('${sheet.key}', ${s})">★</span>`;
+      }
+
+      const actionButtonsHTML = sheet.available
+        ? `
+          <div class="actions">
+            <a class="preview-btn" href="${sheet.file}" target="_blank" rel="noopener">معاينة</a>
+            <a class="download-btn" href="${sheet.file}" download onclick="trackDownload()">
+              ${downloadIcon}
+              <span>${sheet.label}</span>
+            </a>
+          </div>
+        `
+        : `<a class="unavailable-btn" href="javascript:void(0)">${sheet.label}</a>`;
+
+      return `
+        <div class="sheet">
+          <div class="top-badges">
+            ${sheet.isNew ? `<span class="new-badge">جديد</span>` : `<span></span>`}
+            <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav('${sheet.key}')" title="إضافة للمفضلة">❤️</button>
+          </div>
+          <b>${sheet.file}</b>
+          <div class="quote">"${sheet.quote}"</div>
+          <div class="stars" title="قيّم الشيت">${starsHTML}</div>
+          ${actionButtonsHTML}
+        </div>
+      `;
+    }).join('');
+
+    const details = document.createElement('details');
+    if (subject.open || showOnlyFavs || query) details.open = true;
+    details.innerHTML = `
+      <summary>${subject.title} <span>${filteredSheets.length} شيت ▼</span></summary>
+      <div class="sheets">${sheetsHTML}</div>
+    `;
+    container.appendChild(details);
+  });
+
+  if (totalRenderedSections === 0) {
+    container.innerHTML = `<div class="empty-msg">لا توجد شيتات مطابقة لبحثك أو لقائمة المفضلة حالياً.</div>`;
+  }
+
+  document.getElementById('favCount').textContent = favorites.length;
+}
+
+function toggleFav(key) {
+  if (favorites.includes(key)) {
+    favorites = favorites.filter(item => item !== key);
+  } else {
+    favorites.push(key);
+  }
+  localStorage.setItem('bda_favs', JSON.stringify(favorites));
+  renderSubjects();
+}
+
+function toggleFavFilter() {
+  showOnlyFavs = !showOnlyFavs;
+  document.getElementById('favFilterBtn').classList.toggle('active', showOnlyFavs);
+  renderSubjects();
+}
+
+function rateSheet(key, stars) {
+  ratings[key] = stars;
+  localStorage.setItem('bda_ratings', JSON.stringify(ratings));
+  renderSubjects();
+}
+
+// اسم ود الأنصاري بألوان قوس قزح وحركة الآلة الكاتبة
+const text = "ودالأنصاري";
+const el = document.getElementById("type");
+let i = 0, deleting = false;
+function loop() {
+  if (!deleting) {
+    i++;
+    el.textContent = text.slice(0, i);
+    if (i === text.length) { deleting = true; setTimeout(loop, 1200); return; }
+    setTimeout(loop, 150);
+  } else {
+    i--;
+    el.textContent = text.slice(0, i);
+    if (i === 0) { deleting = false; setTimeout(loop, 400); return; }
+    setTimeout(loop, 70);
+  }
+}
+
+// عداد الزيارات والتحميلات
+function trackDownload() {
+  fetch('https://api.countapi.xyz/hit/alhadihamed153-blackdarkaccounting/downloads')
+    .then(r => r.json())
+    .then(d => {
+      if (d && typeof d.value !== 'undefined') {
+        document.getElementById('downloads').textContent = d.value;
+      }
+    })
+    .catch(() => {});
+}
+
 fetch('https://api.countapi.xyz/hit/alhadihamed153-blackdarkaccounting/visits')
-.then(r=>r.json())
-.then(d=>{ document.getElementById('visits').textContent = d.value; });
+  .then(r => r.json())
+  .then(d => {
+    document.getElementById('visits').textContent = d.value;
+  })
+  .catch(() => {
+    document.getElementById('visits').textContent = "—";
+  });
 
 fetch('https://api.countapi.xyz/get/alhadihamed153-blackdarkaccounting/downloads')
-.then(r=>r.json()).then(d=>{
-  if(d.value) document.getElementById('downloads').textContent = d.value;
-  else document.getElementById('downloads').textContent = 0;
-});
-
-document.querySelectorAll('a[download]').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    fetch('https://api.countapi.xyz/hit/alhadihamed153-blackdarkaccounting/downloads')
-    .then(r=>r.json()).then(d=>{
-      document.getElementById('downloads').textContent = d.value;
-    });
+  .then(r => r.json())
+  .then(d => {
+    document.getElementById('downloads').textContent = d.value || 0;
+  })
+  .catch(() => {
+    document.getElementById('downloads').textContent = 0;
   });
-});
+
+renderSubjects();
+loop();
 </script>
 </body>
 </html>
