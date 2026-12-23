@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Black Dark Accounting</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <style>
   :root[data-theme="dark"] {
     --bg: #0a0a0a;
@@ -46,8 +48,24 @@
     --quote: #9a3412;
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; transition: background 0.3s, color 0.3s, border-color 0.3s; }
   body { background: var(--bg); color: var(--text); padding: 15px; max-width: 1200px; margin: auto; }
+
+  /* ===== صفحة الدخول فقط - إضافة جديدة ===== */
+  #login-screen { min-height: 90vh; display: flex; align-items: center; justify-content: center; padding: 15px; }
+  .login-card { width: 100%; max-width: 420px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 24px 20px; text-align: center; }
+  .login-card h2 { font-size: 24px; margin-bottom: 6px; }
+  .login-card h2 span { color: var(--accent); }
+  .login-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 18px; }
+  .login-input { width: 100%; padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border); background: var(--sub-card); color: var(--text); font-size: 15px; outline: none; margin-bottom: 10px; }
+  .login-input:focus { border-color: var(--accent); }
+  .login-btn { width: 100%; padding: 12px; border: none; border-radius: 12px; background: var(--accent); color: #000; font-weight: 900; font-size: 15px; cursor: pointer; margin-bottom: 8px; }
+  .login-btn.secondary { background: var(--sub-card); color: var(--text); border: 1px solid var(--border); }
+  .login-btn.link-btn { background: transparent; border: 1px dashed var(--accent); color: var(--accent); }
+  .login-divider { color: var(--text-muted); font-size: 13px; margin: 12px 0; }
+  #login-msg { font-size: 13px; color: var(--quote); min-height: 20px; margin-top: 8px; }
+  .logout-btn { background: #ff4757; color: #fff; border: none; padding: 7px 14px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 13px; }
+  #site-content { display: none; }
 
   .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--card-bg); padding: 12px 15px; border-radius: 15px; border: 1px solid var(--border); margin-bottom: 12px; }
   .theme-switch { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); }
@@ -211,6 +229,23 @@
 </head>
 <body>
 
+<!-- ===== صفحة الدخول فقط ===== -->
+<div id="login-screen">
+  <div class="login-card">
+    <h2>Black Dark <span>Accounting</span></h2>
+    <p>سجل دخولك عشان تشوف الشيتات<br>بتواضع للدفعة 17 وخاصة محاسبة</p>
+    <input type="email" id="auth-email" class="login-input" placeholder="الإيميل">
+    <input type="password" id="auth-password" class="login-input" placeholder="كلمة السر">
+    <button class="login-btn" onclick="loginWithEmail()">دخول</button>
+    <button class="login-btn secondary" onclick="signupWithEmail()">عمل حساب جديد</button>
+    <div class="login-divider">— أو —</div>
+    <button class="login-btn link-btn" onclick="loginWithLink()">📩 دخول برابط يوصلك في الإيميل</button>
+    <div id="login-msg"></div>
+  </div>
+</div>
+
+<!-- ===== موقعك الأصلي - ما اتغير فيهو شي ===== -->
+<div id="site-content">
 <div class="top-bar">
   <div class="theme-switch">
     <span>لون الصفحة:</span>
@@ -219,9 +254,12 @@
     <button class="theme-btn" style="background:#f4f6f8" onclick="setTheme('light')" title="نهاري فاتح"></button>
     <button class="theme-btn" style="background:#f4ecd8" onclick="setTheme('sepia')" title="وضع القراءة الدافئ"></button>
   </div>
-  <button class="fav-filter-btn" id="favFilterBtn" onclick="toggleFavFilter()">
-    <span>❤️ المفضلة (<span id="favCount">0</span>)</span>
-  </button>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="fav-filter-btn" id="favFilterBtn" onclick="toggleFavFilter()">
+      <span>❤️ المفضلة (<span id="favCount">0</span>)</span>
+    </button>
+    <button class="logout-btn" onclick="logoutUser()">خروج</button>
+  </div>
 </div>
 
 <div class="search-box">
@@ -252,17 +290,14 @@
       <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
       <span>يوتيوب</span>
     </a>
-
     <a class="social-btn tg" href="https://t.me/muhasabasd" target="_blank">
       <svg viewBox="0 0 24 24"><path d="M9.9 15.8l-.4 5.5c.6 0 .8-.2 1.1-.5l2.6-2.5 5.4 4c1 .5 1.7.2 2-.9l3.6-16.8c.3-1.4-.5-2-1.4-1.7L1.5 11.2c-1.4.5-1.4 1.3-.2 1.7l5.4 1.7L19.2 6.8c.6-.4 1.1-.2.7.2L9.9 15.8z"/></svg>
       <span>تلجرام</span>
     </a>
-
     <a class="social-btn wa" href="https://whatsapp.com/channel/0029Vb77gRO1XquYMywo4y3b" target="_blank">
       <svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.3-.4a9.8 9.8 0 0 1-1.5-5.2C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm5.4-7.3c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-2.3-1.4 8.7 8.7 0 0 1-1.6-2c-.2-.3 0-.4.1-.6l.5-.5.2-.4c.1-.1 0-.3 0-.4s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1 2.1 3.2 5.1 4.5c.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4s.2-1.3.2-1.4-.2-.2-.5-.3z"/></svg>
       <span>قناة ود الأنصاري - واتساب</span>
     </a>
-
     <a class="social-btn fb" href="https://www.facebook.com/alhady.hamd.717277" target="_blank">
       <svg viewBox="0 0 24 24"><path d="M22.7 0H1.3A1.3 1.3 0 0 0 0 1.3v21.4A1.3 1.3 0 0 0 1.3 24H12v-9.3H9v-3.6h3V8.4c0-3 1.8-4.6 4.5-4.6 1.3 0 2.4.1 2.7.1v3.1h-1.8c-1.5 0-1.8.7-1.8 1.7v2.3h3.5l-.5 3.6h-3V24h5.9a1.3 1.3 0 0 0 1.3-1.3V1.3A1.3 1.3 0 0 0 22.7 0z"/></svg>
       <span>فيسبوك</span>
@@ -271,6 +306,69 @@
 </div>
 
 <footer>Black Dark Accounting - صُنع لخدمة الدفعة</footer>
+</div>
+
+<script>
+// ===== Firebase - الدخول فقط =====
+const firebaseConfig = {
+  apiKey: "AIzaSyDywf8_9MVxe3YH03cAFIG5RSmyZUc9YDg",
+  authDomain: "blackdarkaccounting.firebaseapp.com",
+  projectId: "blackdarkaccounting",
+  storageBucket: "blackdarkaccounting.firebasestorage.app",
+  messagingSenderId: "933584852402",
+  appId: "1:933584852402:web:87c825c9dfe58197d580ab"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+function showMsg(t){ document.getElementById('login-msg').textContent = t; }
+
+function loginWithEmail(){
+  const email = document.getElementById('auth-email').value.trim();
+  const pass = document.getElementById('auth-password').value;
+  if(!email || !pass){ showMsg('اكتب الإيميل وكلمة السر'); return; }
+  showMsg('جارٍ الدخول...');
+  auth.signInWithEmailAndPassword(email, pass).catch(e=>{ showMsg('خطأ: ' + e.message); });
+}
+function signupWithEmail(){
+  const email = document.getElementById('auth-email').value.trim();
+  const pass = document.getElementById('auth-password').value;
+  if(!email || !pass){ showMsg('اكتب الإيميل وكلمة السر'); return; }
+  if(pass.length < 6){ showMsg('كلمة السر لازم 6 حروف على الأقل'); return; }
+  showMsg('جارٍ إنشاء الحساب...');
+  auth.createUserWithEmailAndPassword(email, pass).catch(e=>{ showMsg('خطأ: ' + e.message); });
+}
+function loginWithLink(){
+  const email = document.getElementById('auth-email').value.trim();
+  if(!email){ showMsg('اكتب الإيميل أولاً'); return; }
+  const actionCodeSettings = { url: window.location.href, handleCodeInApp: true };
+  auth.sendSignInLinkToEmail(email, actionCodeSettings).then(()=>{
+    window.localStorage.setItem('emailForSignIn', email);
+    showMsg('اترسل ليك رابط في إيميلك، افتحو من نفس الجهاز');
+  }).catch(e=>{ showMsg('خطأ: ' + e.message); });
+}
+function logoutUser(){ auth.signOut(); }
+
+if (auth.isSignInWithEmailLink(window.location.href)) {
+  let email = window.localStorage.getItem('emailForSignIn');
+  if (!email) { email = window.prompt('اكتب إيميلك للتأكيد'); }
+  auth.signInWithEmailLink(email, window.location.href).then(()=>{
+    window.localStorage.removeItem('emailForSignIn');
+  }).catch(e=>{ showMsg('خطأ في الرابط: ' + e.message); });
+}
+
+auth.onAuthStateChanged(user=>{
+  const loginScreen = document.getElementById('login-screen');
+  const site = document.getElementById('site-content');
+  if(user){
+    loginScreen.style.display = 'none';
+    site.style.display = 'block';
+  } else {
+    loginScreen.style.display = 'flex';
+    site.style.display = 'none';
+  }
+});
+</script>
 
 <script>
 // =========================================================
@@ -411,9 +509,6 @@ const subjectsList = [
   { id: "inter_2", data: intermediateAccounting2Subject }
 ];
 
-// =========================================================
-// منطق الصفحة (المفضلة، التقييم، البحث، الثيمات)
-// =========================================================
 let favorites = JSON.parse(localStorage.getItem('bda_favs')) || [];
 let ratings = JSON.parse(localStorage.getItem('bda_ratings')) || {};
 let showOnlyFavs = false;
@@ -432,13 +527,10 @@ function renderSubjects() {
   const container = document.getElementById('subjects-container');
   const query = document.getElementById('searchInput').value.trim().toLowerCase();
   container.innerHTML = '';
-
   let totalRenderedSections = 0;
-
   subjectsList.forEach(item => {
     const subjectId = item.id;
     const subject = item.data;
-
     const preparedSheets = subject.sheets.map((sheet, index) => ({
       key: `${subjectId}_${index + 1}`,
       file: sheet.file,
@@ -447,32 +539,25 @@ function renderSubjects() {
       label: sheet.label || (sheet.available === false ? "غير متوفر" : "تحميل"),
       isNew: Boolean(sheet.isNew)
     }));
-
     const subjectMatchesQuery = query && subject.title.toLowerCase().includes(query);
-
     const filteredSheets = preparedSheets.filter(sheet => {
       const isFav = favorites.includes(sheet.key);
       if (showOnlyFavs && !isFav) return false;
-
       if (!query || subjectMatchesQuery) return true;
       return (
         sheet.file.toLowerCase().includes(query) ||
         sheet.quote.toLowerCase().includes(query)
       );
     });
-
     if (filteredSheets.length === 0) return;
     totalRenderedSections++;
-
     const sheetsHTML = filteredSheets.map(sheet => {
       const isFav = favorites.includes(sheet.key);
       const currentRating = ratings[sheet.key] || 0;
-
       let starsHTML = '';
       for (let s = 1; s <= 5; s++) {
         starsHTML += `<span class="star ${s <= currentRating ? 'filled' : ''}" onclick="rateSheet('${sheet.key}', ${s})">★</span>`;
       }
-
       const actionButtonsHTML = sheet.available
         ? `
           <div class="actions">
@@ -484,7 +569,6 @@ function renderSubjects() {
           </div>
         `
         : `<a class="unavailable-btn" href="javascript:void(0)">${sheet.label}</a>`;
-
       return `
         <div class="sheet">
           <div class="top-badges">
@@ -498,7 +582,6 @@ function renderSubjects() {
         </div>
       `;
     }).join('');
-
     const details = document.createElement('details');
     if (subject.open || showOnlyFavs || query) details.open = true;
     details.innerHTML = `
@@ -507,11 +590,9 @@ function renderSubjects() {
     `;
     container.appendChild(details);
   });
-
   if (totalRenderedSections === 0) {
     container.innerHTML = `<div class="empty-msg">لا توجد شيتات مطابقة لبحثك أو لقائمة المفضلة حالياً.</div>`;
   }
-
   document.getElementById('favCount').textContent = favorites.length;
 }
 
@@ -537,7 +618,6 @@ function rateSheet(key, stars) {
   renderSubjects();
 }
 
-// اسم ود الأنصاري بألوان قوس قزح وحركة الآلة الكاتبة
 const text = "ودالأنصاري";
 const el = document.getElementById("type");
 let i = 0, deleting = false;
@@ -555,7 +635,6 @@ function loop() {
   }
 }
 
-// عداد الزيارات والتحميلات
 function trackDownload() {
   fetch('https://api.countapi.xyz/hit/alhadihamed153-blackdarkaccounting/downloads')
     .then(r => r.json())
