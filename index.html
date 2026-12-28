@@ -667,5 +667,39 @@ fetch('https://api.countapi.xyz/get/alhadihamed153-blackdarkaccounting/downloads
 renderSubjects();
 loop();
 </script>
+  <div id="bda-chat" style="position:fixed;bottom:15px;left:15px;right:15px;max-width:400px;margin:auto;background:#111;color:#fff;border:1px solid #333;border-radius:15px;padding:12px;font-family:sans-serif;z-index:9999;direction:rtl">
+  <div style="font-weight:bold;margin-bottom:8px">🤖 مساعد المحاسبة</div>
+  <div id="bda-msgs" style="max-height:220px;overflow-y:auto;font-size:14px;line-height:1.7;margin-bottom:8px">اسألني أي سؤال محاسبة 👇</div>
+  <div style="display:flex;gap:6px">
+    <input id="bda-in" placeholder="اكتب سؤالك هنا..." style="flex:1;padding:10px;border-radius:10px;border:1px solid #444;background:#222;color:#fff">
+    <button id="bda-btn" style="padding:10px 16px;border-radius:10px;border:none;background:#fff;color:#000;font-weight:bold">إرسال</button>
+  </div>
+</div>
+<script>
+const bdaMsgs = document.getElementById('bda-msgs');
+const bdaIn = document.getElementById('bda-in');
+async function bdaSend() {
+  const q = bdaIn.value.trim();
+  if (!q) return;
+  bdaMsgs.innerHTML += '<div><b>انت:</b> ' + q + '</div>';
+  bdaIn.value = '';
+  bdaMsgs.innerHTML += '<div id="bda-wait">بيفكر... ⏳</div>';
+  bdaMsgs.scrollTop = bdaMsgs.scrollHeight;
+  try {
+    const res = await fetch('https://twilight-base-7d80.alhadihamed153.workers.dev/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: q })
+    });
+    const data = await res.json();
+    document.getElementById('bda-wait').innerHTML = '<b>المساعد:</b> ' + data.answer.replace(/\n/g, '<br>');
+  } catch (e) {
+    document.getElementById('bda-wait').innerText = 'حصلت مشكلة، جرب تاني 🙏';
+  }
+  bdaMsgs.scrollTop = bdaMsgs.scrollHeight;
+}
+document.getElementById('bda-btn').onclick = bdaSend;
+bdaIn.onkeydown = e => { if (e.key === 'Enter') bdaSend(); };
+</script>
 </body>
 </html>
