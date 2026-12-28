@@ -667,17 +667,31 @@ fetch('https://api.countapi.xyz/get/alhadihamed153-blackdarkaccounting/downloads
 renderSubjects();
 loop();
 </script>
-  <div id="bda-chat" style="position:fixed;bottom:15px;left:15px;right:15px;max-width:400px;margin:auto;background:#111;color:#fff;border:1px solid #333;border-radius:15px;padding:12px;font-family:sans-serif;z-index:9999;direction:rtl">
-  <div style="font-weight:bold;margin-bottom:8px">🤖 مساعد المحاسبة</div>
-  <div id="bda-msgs" style="max-height:220px;overflow-y:auto;font-size:14px;line-height:1.7;margin-bottom:8px">اسألني أي سؤال محاسبة 👇</div>
+  
+  </div>
+</div>
+<button id="bda-open" style="position:fixed;bottom:18px;left:18px;width:58px;height:58px;border-radius:50%;border:none;background:#fff;font-size:26px;box-shadow:0 4px 15px rgba(0,0,0,.5);z-index:10000;cursor:pointer">💬</button>
+
+<div id="bda-chat" style="display:none;position:fixed;bottom:88px;left:15px;right:15px;max-width:400px;margin:auto;background:#111;color:#fff;border:1px solid #333;border-radius:15px;padding:12px;font-family:sans-serif;z-index:9999;direction:rtl;box-shadow:0 8px 30px rgba(0,0,0,.6)">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <div style="font-weight:bold">🤖 مساعد المحاسبة</div>
+    <button id="bda-close" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer">✕</button>
+  </div>
+  <div id="bda-msgs" style="max-height:240px;overflow-y:auto;font-size:14px;line-height:1.7;margin-bottom:8px">اسألني أي سؤال محاسبة 👇</div>
   <div style="display:flex;gap:6px">
     <input id="bda-in" placeholder="اكتب سؤالك هنا..." style="flex:1;padding:10px;border-radius:10px;border:1px solid #444;background:#222;color:#fff">
     <button id="bda-btn" style="padding:10px 16px;border-radius:10px;border:none;background:#fff;color:#000;font-weight:bold">إرسال</button>
   </div>
 </div>
+
 <script>
+const bdaChat = document.getElementById('bda-chat');
 const bdaMsgs = document.getElementById('bda-msgs');
 const bdaIn = document.getElementById('bda-in');
+document.getElementById('bda-open').onclick = () => {
+  bdaChat.style.display = bdaChat.style.display === 'none' ? 'block' : 'none';
+};
+document.getElementById('bda-close').onclick = () => bdaChat.style.display = 'none';
 async function bdaSend() {
   const q = bdaIn.value.trim();
   if (!q) return;
