@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.blackdark.accounting",
+        "sha256_cert_fingerprints": ["FE:4D:32:46:2D:4F:E9:C9:66:B6:FE:D3:7C:7D:94:F0:6D:BE:EE:6D:7C:7A:6B:6E:A5:EE:24:80:70:20:E2:28"]
+      }
+    }]
