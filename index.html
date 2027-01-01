@@ -226,6 +226,8 @@
 
   footer { text-align: center; color: var(--text-muted); margin-top: 25px; font-size: 13px; padding-bottom: 15px; }
 </style>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
 </head>
 <body>
 
@@ -715,5 +717,10 @@ async function bdaSend() {
 document.getElementById('bda-btn').onclick = bdaSend;
 bdaIn.onkeydown = e => { if (e.key === 'Enter') bdaSend(); };
 </script>
+  <script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+  </script>
 </body>
 </html>
